@@ -1,0 +1,646 @@
+{
+  "winner_selected_on_validation": "GRU",
+  "validation_results": {
+    "LSTM": {
+      "accuracy": 0.9630541871921182,
+      "macro_precision": 0.9605708161453536,
+      "macro_recall": 0.9683098217032445,
+      "macro_f1": 0.9639151889556185,
+      "weighted_f1": 0.9630678747593243,
+      "per_class": {
+        "Forward_Lunge": {
+          "precision": 1.0,
+          "recall": 0.9069767441860465,
+          "f1": 0.9512195121951219,
+          "support": 86
+        },
+        "Hip_Flexion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        "Leg_Abduction": {
+          "precision": 0.9885057471264368,
+          "recall": 0.9772727272727273,
+          "f1": 0.9828571428571429,
+          "support": 88
+        },
+        "Lumbar_Flexion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 23
+        },
+        "Shoulder_Abduction": {
+          "precision": 0.875,
+          "recall": 0.9210526315789473,
+          "f1": 0.8974358974358975,
+          "support": 38
+        },
+        "Shoulder_Circumduction": {
+          "precision": 0.9142857142857143,
+          "recall": 0.9411764705882353,
+          "f1": 0.927536231884058,
+          "support": 34
+        },
+        "Shoulder_External_Rotation": {
+          "precision": 0.9512195121951219,
+          "recall": 1.0,
+          "f1": 0.975,
+          "support": 39
+        },
+        "Squat": {
+          "precision": 0.9555555555555556,
+          "recall": 1.0,
+          "f1": 0.9772727272727273,
+          "support": 86
+        }
+      },
+      "confusion_matrix": [
+        [
+          78,
+          0,
+          1,
+          0,
+          3,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          86,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          86
+        ]
+      ],
+      "best_epoch": 23,
+      "train_seconds": 163.5,
+      "trainable_params": 71400
+    },
+    "GRU": {
+      "accuracy": 0.9950738916256158,
+      "macro_precision": 0.9971420172458845,
+      "macro_recall": 0.9953413834227788,
+      "macro_f1": 0.9962169203152649,
+      "weighted_f1": 0.9950648555474472,
+      "per_class": {
+        "Forward_Lunge": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 86
+        },
+        "Hip_Flexion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        "Leg_Abduction": {
+          "precision": 0.9887640449438202,
+          "recall": 1.0,
+          "f1": 0.9943502824858758,
+          "support": 88
+        },
+        "Lumbar_Flexion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 23
+        },
+        "Shoulder_Abduction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 38
+        },
+        "Shoulder_Circumduction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 34
+        },
+        "Shoulder_External_Rotation": {
+          "precision": 1.0,
+          "recall": 0.9743589743589743,
+          "f1": 0.987012987012987,
+          "support": 39
+        },
+        "Squat": {
+          "precision": 0.9883720930232558,
+          "recall": 0.9883720930232558,
+          "f1": 0.9883720930232558,
+          "support": 86
+        }
+      },
+      "confusion_matrix": [
+        [
+          86,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          88,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          38,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          38,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          85
+        ]
+      ],
+      "best_epoch": 21,
+      "train_seconds": 173.2,
+      "trainable_params": 58344
+    }
+  },
+  "validation_aspect_ratio_stress_test": {
+    "aspect_0.55x_landscape_shift": {
+      "accuracy": 0.9679802955665024,
+      "macro_f1": 0.9771954210741396
+    },
+    "aspect_1.00x_original": {
+      "accuracy": 0.9950738916256158,
+      "macro_f1": 0.9962169203152649
+    },
+    "aspect_1.75x_portrait_shift": {
+      "accuracy": 0.9802955665024631,
+      "macro_f1": 0.9808158743211303
+    }
+  },
+  "held_out_test_results": {
+    "LSTM": {
+      "accuracy": 0.9582309582309583,
+      "macro_precision": 0.9390394088669951,
+      "macro_recall": 0.948604826546003,
+      "macro_f1": 0.9428252324241043,
+      "weighted_f1": 0.9585572154701609,
+      "per_class": {
+        "Forward_Lunge": {
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "support": 90
+        },
+        "Hip_Flexion": {
+          "precision": 0.9230769230769231,
+          "recall": 1.0,
+          "f1": 0.96,
+          "support": 12
+        },
+        "Leg_Abduction": {
+          "precision": 0.9885057471264368,
+          "recall": 1.0,
+          "f1": 0.9942196531791907,
+          "support": 86
+        },
+        "Lumbar_Flexion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "Shoulder_Abduction": {
+          "precision": 0.8571428571428571,
+          "recall": 0.7692307692307693,
+          "f1": 0.8108108108108109,
+          "support": 39
+        },
+        "Shoulder_Circumduction": {
+          "precision": 0.7435897435897436,
+          "recall": 0.8529411764705882,
+          "f1": 0.7945205479452054,
+          "support": 34
+        },
+        "Shoulder_External_Rotation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 37
+        },
+        "Squat": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 84
+        }
+      },
+      "confusion_matrix": [
+        [
+          87,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          86,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          25,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          30,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          29,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          84
+        ]
+      ]
+    },
+    "GRU": {
+      "accuracy": 0.9754299754299754,
+      "macro_precision": 0.9696479343284616,
+      "macro_recall": 0.9660847159376571,
+      "macro_f1": 0.9678111521768926,
+      "weighted_f1": 0.975412005139503,
+      "per_class": {
+        "Forward_Lunge": {
+          "precision": 0.9888888888888889,
+          "recall": 0.9888888888888889,
+          "f1": 0.9888888888888889,
+          "support": 90
+        },
+        "Hip_Flexion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        "Leg_Abduction": {
+          "precision": 0.9885057471264368,
+          "recall": 1.0,
+          "f1": 0.9942196531791907,
+          "support": 86
+        },
+        "Lumbar_Flexion": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9795918367346939,
+          "support": 25
+        },
+        "Shoulder_Abduction": {
+          "precision": 0.8974358974358975,
+          "recall": 0.8974358974358975,
+          "f1": 0.8974358974358975,
+          "support": 39
+        },
+        "Shoulder_Circumduction": {
+          "precision": 0.8823529411764706,
+          "recall": 0.8823529411764706,
+          "f1": 0.8823529411764706,
+          "support": 34
+        },
+        "Shoulder_External_Rotation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 37
+        },
+        "Squat": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 84
+        }
+      },
+      "confusion_matrix": [
+        [
+          89,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          86,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          84
+        ]
+      ]
+    }
+  },
+  "test_per_participant": [
+    {
+      "participant_id": "MobiPhysio::P06",
+      "dataset": "MobiPhysio",
+      "n": 30,
+      "accuracy": 1.0
+    },
+    {
+      "participant_id": "MobiPhysio::P10",
+      "dataset": "MobiPhysio",
+      "n": 12,
+      "accuracy": 1.0
+    },
+    {
+      "participant_id": "MobiPhysio::P11",
+      "dataset": "MobiPhysio",
+      "n": 12,
+      "accuracy": 0.75
+    },
+    {
+      "participant_id": "MobiPhysio::P21",
+      "dataset": "MobiPhysio",
+      "n": 30,
+      "accuracy": 1.0
+    },
+    {
+      "participant_id": "MobiPhysio::P30",
+      "dataset": "MobiPhysio",
+      "n": 17,
+      "accuracy": 0.9411764705882353
+    },
+    {
+      "participant_id": "MobiPhysio::P35",
+      "dataset": "MobiPhysio",
+      "n": 27,
+      "accuracy": 0.9259259259259259
+    },
+    {
+      "participant_id": "MobiPhysio::P38",
+      "dataset": "MobiPhysio",
+      "n": 8,
+      "accuracy": 0.75
+    },
+    {
+      "participant_id": "MobiPhysio::P62",
+      "dataset": "MobiPhysio",
+      "n": 11,
+      "accuracy": 0.9090909090909091
+    },
+    {
+      "participant_id": "Rehab24-6::Person_7",
+      "dataset": "REHAB24-6",
+      "n": 120,
+      "accuracy": 0.9916666666666667
+    },
+    {
+      "participant_id": "Rehab24-6::Person_8",
+      "dataset": "REHAB24-6",
+      "n": 140,
+      "accuracy": 1.0
+    }
+  ],
+  "total_pipeline_seconds": 365.7
+}

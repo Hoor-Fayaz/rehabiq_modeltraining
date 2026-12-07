@@ -1,0 +1,316 @@
+{
+  "version": "mobiphysio_biomech_v2",
+  "dataset": "MobiPhysio v1.1 (Iqbal et al., Data in Brief 2026; doi:10.7910/DVN/XSI0QN)",
+  "training_corpus": {
+    "total_processed_recordings": 992,
+    "physiotherapist_scored_recordings": 550,
+    "phase2_expert_manifold_recordings": 442,
+    "scored_participants": 24,
+    "judges_per_video": 3,
+    "annotation_rubric": "7-item Exercise Accuracy Assessment Questionnaire (EAAQ): 4 Primary Factors (PF1-PF4) + 3 Control Factors (CF1-CF3), averaged across 3 certified physiotherapists and scaled 0-100"
+  },
+  "input_pose_contract": {
+    "joints": 17,
+    "joint_order": "COCO-17 (hip-centered normalized_v3, +y downward)",
+    "channels_used": [
+      "x",
+      "y",
+      "confidence"
+    ],
+    "depth_z_required": false,
+    "timestamps_ms_required": true,
+    "base_feature_dim": 486,
+    "threshold": 0.5
+  },
+  "exercises": {
+    "Hip_Flexion": {
+      "code": "E07",
+      "paper_name": "Hip Joint Flexion",
+      "app_exercise_id": 5,
+      "camera_view": "Supine side profile (AF)",
+      "classification_cutoff": 80.0,
+      "cutoff_rationale": "Standard >=80/100 clinical passing threshold (41% neg / 59% pos)",
+      "clf_type": "logreg",
+      "reg_type": "ridge",
+      "n_scored_recordings": 83,
+      "n_phase2_expert_recordings": 0,
+      "n_scored_participants": 14,
+      "class_balance": {
+        "neg": 34,
+        "pos": 49
+      },
+      "feature_dim": 255,
+      "mobile_classifier_json": "Hip_Flexion_biomech_classifier.json",
+      "python_classifier_joblib": "Hip_Flexion_biomech_classifier.joblib",
+      "mobile_regressor_json": "Hip_Flexion_eaaq_regressor.json",
+      "python_regressor_joblib": "Hip_Flexion_eaaq_regressor.joblib",
+      "eaaq_7item_subscores_json": "Hip_Flexion_eaaq_7item_ridge.json",
+      "parity_checks": {
+        "classifier_json_vs_sklearn_max_diff": 2.5015091664748468e-08,
+        "regressor_json_vs_sklearn_max_diff": 6.306201115080512e-06,
+        "passed": true
+      },
+      "zero_leakage_lopo_metrics": {
+        "classification": {
+          "acc": 0.6385542168674698,
+          "bacc": 0.6218487394957983,
+          "macro_f1": 0.6227272727272727,
+          "roc_auc": 0.7226890756302521,
+          "mean_person_auc": 0.7363425925925925
+        },
+        "regression": {
+          "mae": 9.068708534700324,
+          "baseline_mae": 12.45838438731136,
+          "mae_gain_vs_baseline": 3.3896758526110364,
+          "rmse": 11.19435037051328,
+          "r2": 0.36979972286305207,
+          "spearman_rho": 0.622084623442106,
+          "spearman_p": 3.443735407810128e-10,
+          "pred_std": 9.481591568697665,
+          "actual_std": 14.101314567530016
+        }
+      }
+    },
+    "Lumbar_Flexion": {
+      "code": "E08",
+      "paper_name": "Lumbar Flexion (Both Leg Flexion)",
+      "app_exercise_id": 10,
+      "camera_view": "Supine side profile (AF)",
+      "classification_cutoff": 85.0,
+      "cutoff_rationale": ">=6/7 EAAQ criteria (>=85/100; avoids 6% imbalance at >=80)",
+      "clf_type": "logreg",
+      "reg_type": "svr_k40",
+      "n_scored_recordings": 84,
+      "n_phase2_expert_recordings": 76,
+      "n_scored_participants": 14,
+      "class_balance": {
+        "neg": 22,
+        "pos": 62
+      },
+      "feature_dim": 259,
+      "mobile_classifier_json": "Lumbar_Flexion_biomech_classifier.json",
+      "python_classifier_joblib": "Lumbar_Flexion_biomech_classifier.joblib",
+      "mobile_regressor_json": "Lumbar_Flexion_eaaq_regressor.json",
+      "python_regressor_joblib": "Lumbar_Flexion_eaaq_regressor.joblib",
+      "eaaq_7item_subscores_json": "Lumbar_Flexion_eaaq_7item_ridge.json",
+      "parity_checks": {
+        "classifier_json_vs_sklearn_max_diff": 1.9630892023059232e-08,
+        "regressor_json_vs_sklearn_max_diff": 6.266745344873925e-07,
+        "passed": true
+      },
+      "zero_leakage_lopo_metrics": {
+        "classification": {
+          "acc": 0.7380952380952381,
+          "bacc": 0.6319648093841642,
+          "macro_f1": 0.6390625,
+          "roc_auc": 0.6906158357771262,
+          "mean_person_auc": 0.763888888888889
+        },
+        "regression": {
+          "mae": 6.119474761411582,
+          "baseline_mae": 7.496657053629558,
+          "mae_gain_vs_baseline": 1.3771822922179755,
+          "rmse": 8.693312791206308,
+          "r2": 0.009392331705619816,
+          "spearman_rho": 0.3033577062233822,
+          "spearman_p": 0.005030338480219041,
+          "pred_std": 3.2940724957924536,
+          "actual_std": 8.73442788257499
+        }
+      }
+    },
+    "Shoulder_Abduction": {
+      "code": "E01",
+      "paper_name": "Abduction",
+      "app_exercise_id": 1,
+      "camera_view": "Standing front view (AF)",
+      "classification_cutoff": 80.0,
+      "cutoff_rationale": "Standard >=80/100 clinical passing threshold (46% neg / 54% pos)",
+      "clf_type": "rbf_svm",
+      "reg_type": "svr_all",
+      "n_scored_recordings": 128,
+      "n_phase2_expert_recordings": 134,
+      "n_scored_participants": 24,
+      "class_balance": {
+        "neg": 59,
+        "pos": 69
+      },
+      "feature_dim": 342,
+      "mobile_classifier_json": "Shoulder_Abduction_biomech_classifier.json",
+      "python_classifier_joblib": "Shoulder_Abduction_biomech_classifier.joblib",
+      "mobile_regressor_json": "Shoulder_Abduction_eaaq_regressor.json",
+      "python_regressor_joblib": "Shoulder_Abduction_eaaq_regressor.joblib",
+      "eaaq_7item_subscores_json": "Shoulder_Abduction_eaaq_7item_ridge.json",
+      "parity_checks": {
+        "classifier_json_vs_sklearn_max_diff": 9.167746062299642e-09,
+        "regressor_json_vs_sklearn_max_diff": 4.1488443969228683e-07,
+        "passed": true
+      },
+      "zero_leakage_lopo_metrics": {
+        "classification": {
+          "acc": 0.6640625,
+          "bacc": 0.6589290100712355,
+          "macro_f1": 0.6593848629246859,
+          "roc_auc": 0.6683861459100959,
+          "mean_person_auc": 0.674074074074074
+        },
+        "regression": {
+          "mae": 9.265321109551492,
+          "baseline_mae": 9.592838297080267,
+          "mae_gain_vs_baseline": 0.327517187528775,
+          "rmse": 12.782158318452499,
+          "r2": 0.009750466830143023,
+          "spearman_rho": 0.17688889034661717,
+          "spearman_p": 0.04577986842186752,
+          "pred_std": 4.1330877582588945,
+          "actual_std": 12.844933766083079
+        }
+      }
+    },
+    "Shoulder_Circumduction": {
+      "code": "E05",
+      "paper_name": "Circumduction",
+      "app_exercise_id": 3,
+      "camera_view": "Standing front view (AF)",
+      "classification_cutoff": 85.0,
+      "cutoff_rationale": ">=6/7 EAAQ criteria (>=85/100; 45% neg / 55% pos)",
+      "clf_type": "logreg",
+      "reg_type": "ridge",
+      "n_scored_recordings": 126,
+      "n_phase2_expert_recordings": 107,
+      "n_scored_participants": 23,
+      "class_balance": {
+        "neg": 57,
+        "pos": 69
+      },
+      "feature_dim": 342,
+      "mobile_classifier_json": "Shoulder_Circumduction_biomech_classifier.json",
+      "python_classifier_joblib": "Shoulder_Circumduction_biomech_classifier.joblib",
+      "mobile_regressor_json": "Shoulder_Circumduction_eaaq_regressor.json",
+      "python_regressor_joblib": "Shoulder_Circumduction_eaaq_regressor.joblib",
+      "eaaq_7item_subscores_json": "Shoulder_Circumduction_eaaq_7item_ridge.json",
+      "parity_checks": {
+        "classifier_json_vs_sklearn_max_diff": 2.5053167651556407e-08,
+        "regressor_json_vs_sklearn_max_diff": 5.175858575512393e-06,
+        "passed": true
+      },
+      "zero_leakage_lopo_metrics": {
+        "classification": {
+          "acc": 0.626984126984127,
+          "bacc": 0.6273836765827612,
+          "macro_f1": 0.625829279080053,
+          "roc_auc": 0.7076023391812866,
+          "mean_person_auc": 0.7824074074074074
+        },
+        "regression": {
+          "mae": 9.64252353849865,
+          "baseline_mae": 10.741604146453632,
+          "mae_gain_vs_baseline": 1.0990806079549813,
+          "rmse": 11.633595970471882,
+          "r2": 0.011280011788062039,
+          "spearman_rho": 0.1924037747157758,
+          "spearman_p": 0.030895820122812764,
+          "pred_std": 6.464682616536301,
+          "actual_std": 11.699769881417375
+        }
+      }
+    },
+    "Shoulder_External_Rotation": {
+      "code": "E03",
+      "paper_name": "Lateral Rotation (Shoulder External Rotation)",
+      "app_exercise_id": 2,
+      "camera_view": "Standing front view (AF)",
+      "classification_cutoff": 80.0,
+      "cutoff_rationale": "Standard >=80/100 clinical passing threshold (64% neg / 36% pos)",
+      "clf_type": "rbf_svm",
+      "reg_type": "svr_all",
+      "n_scored_recordings": 129,
+      "n_phase2_expert_recordings": 125,
+      "n_scored_participants": 24,
+      "class_balance": {
+        "neg": 82,
+        "pos": 47
+      },
+      "feature_dim": 342,
+      "mobile_classifier_json": "Shoulder_External_Rotation_biomech_classifier.json",
+      "python_classifier_joblib": "Shoulder_External_Rotation_biomech_classifier.joblib",
+      "mobile_regressor_json": "Shoulder_External_Rotation_eaaq_regressor.json",
+      "python_regressor_joblib": "Shoulder_External_Rotation_eaaq_regressor.joblib",
+      "eaaq_7item_subscores_json": "Shoulder_External_Rotation_eaaq_7item_ridge.json",
+      "parity_checks": {
+        "classifier_json_vs_sklearn_max_diff": 6.505915917109917e-09,
+        "regressor_json_vs_sklearn_max_diff": 1.5457864321888337e-07,
+        "passed": true
+      },
+      "zero_leakage_lopo_metrics": {
+        "classification": {
+          "acc": 0.7364341085271318,
+          "bacc": 0.6837052413077322,
+          "macro_f1": 0.6919943820224719,
+          "roc_auc": 0.7088738972496109,
+          "mean_person_auc": 0.7092592592592591
+        },
+        "regression": {
+          "mae": 9.564361089982139,
+          "baseline_mae": 10.125155545861746,
+          "mae_gain_vs_baseline": 0.5607944558796074,
+          "rmse": 15.42657567544269,
+          "r2": -0.03435099975967071,
+          "spearman_rho": 0.21462175828175645,
+          "spearman_p": 0.014588337167315606,
+          "pred_std": 3.7165386458753535,
+          "actual_std": 15.168253026910783
+        }
+      }
+    }
+  },
+  "overall_lopo_regression": {
+    "n": 550,
+    "mae": 8.911746066945122,
+    "baseline_mae": 10.093155611904225,
+    "mae_gain_vs_baseline": 1.1814095449591022,
+    "rmse": 12.461908306474697,
+    "r2": 0.22033955564045793,
+    "spearman_rho": 0.5276859412168272,
+    "pred_std": 8.362096944324072,
+    "actual_std": 14.11340488979588
+  },
+  "file_sha256": {
+    "Hip_Flexion_biomech_classifier.json": "826d5381c87caf5b73a05e9f39c3576cec53d763e9339de0b13b328076420ca0",
+    "Hip_Flexion_biomech_classifier.joblib": "be235ca10b20803c0fcbf9c3801bdd4e818f617120479efdb7abd648bddb6dcc",
+    "Hip_Flexion_eaaq_regressor.json": "7136f43b19fdf83bcea7e8141d8cc524035b3554f8221f1680bbbb0ad8b39723",
+    "Hip_Flexion_eaaq_regressor.joblib": "236cb7ecbe287fb8ff6a904f9e1e82c89cdcc8c054ae678f73310be79fa123bb",
+    "Hip_Flexion_eaaq_7item_ridge.json": "d3205272e0f518fb9c6ec9825a38175e946ec8c57c8523b260f4ae059a675e1d",
+    "Lumbar_Flexion_biomech_classifier.json": "dbe6a6ee26ae7cac46392a92c931d1d164d30c2214013da5775b110563af6376",
+    "Lumbar_Flexion_biomech_classifier.joblib": "102c8c60929d4ad349e27ca5757b01806d909cf1344cbda5f20dedb02490e4cb",
+    "Lumbar_Flexion_eaaq_regressor.json": "67671bc10eaafd419a281cb1f24bea73c1b8bd38718de9cc9c95ce95d0b02ab2",
+    "Lumbar_Flexion_eaaq_regressor.joblib": "7f109a8235f912e4f2d7768b2537e826f05ae09e1f688a3e3008ea0ed53af7cd",
+    "Lumbar_Flexion_eaaq_7item_ridge.json": "50f1052877eb4c0ed992d336aaa597a893ddd5ca8c28b84e9721b54e494796d0",
+    "Shoulder_Abduction_biomech_classifier.json": "6d42637c95fb7e216a5762ccb61d5e270ef7452260a6ea438d17f01a6a4a9bf6",
+    "Shoulder_Abduction_biomech_classifier.joblib": "144c6f9c46af5546f99a0661d359fd681b868feab019e491f84ca3ddf0cd2544",
+    "Shoulder_Abduction_eaaq_regressor.json": "63ca2180b3ca41db0609168c2c5c4864fb6c1c3093d0c0b6c7e8ae1967a604c5",
+    "Shoulder_Abduction_eaaq_regressor.joblib": "a34e8b73ece8f21c53fa4e190fe3a31db979f258f9c18fb26eadfeadd2cfde13",
+    "Shoulder_Abduction_eaaq_7item_ridge.json": "3175810dea78bd8ab4b4acf2d3fbf5301b2f45624c3c5abffb6a18a7c250c989",
+    "Shoulder_Circumduction_biomech_classifier.json": "ea0b48d760736f3758b69c87519f9f334c7fec915e3d8ac11091de1f6f10978a",
+    "Shoulder_Circumduction_biomech_classifier.joblib": "6e5c8164d03452b353527302b87e810c5e09b1b883026d6cb0ab942aed19e9b8",
+    "Shoulder_Circumduction_eaaq_regressor.json": "34bd095a542a7e07202129ff65068a50073c8a0ba6267001129b83d9069a598d",
+    "Shoulder_Circumduction_eaaq_regressor.joblib": "caeefcf1095f6229d03fb5f9b5702bccb8f35f00a2baf14640a7db98998e132c",
+    "Shoulder_Circumduction_eaaq_7item_ridge.json": "a72c626b59d717da1868f1067e7528212754112cb86a17d02b9db5558068adde",
+    "Shoulder_External_Rotation_biomech_classifier.json": "14b8de5ec5d6c57ddbdb44b9eeb0c3da8dff4d3b52265c700cfa7d84b31ef6d1",
+    "Shoulder_External_Rotation_biomech_classifier.joblib": "22c98e71915d7c6b9e4b1ddd8e0dcafd6bcd606feb4cf12f17b230dd056d2f10",
+    "Shoulder_External_Rotation_eaaq_regressor.json": "9829652276d5a5929956de32b61de564b839d42d8f1f19872b1c36c769d0740e",
+    "Shoulder_External_Rotation_eaaq_regressor.joblib": "7ffff9ca7e5438df4c743c848d1eaea31cfa7a3d1d9f56fbd89bdfe67c36a875",
+    "Shoulder_External_Rotation_eaaq_7item_ridge.json": "61f8a7f391e50fc61a5424f06af514059dc58976c8908f73f5ac54f014125490"
+  },
+  "original_drive_val108_comparison": {
+    "n": 108,
+    "v2_mae": 9.304874878303439,
+    "old_onnx_v1_mae": 9.2315,
+    "v2_rmse": 11.584177176980095,
+    "old_onnx_v1_rmse": 11.8826,
+    "v2_r2": 0.04739854098469842,
+    "old_onnx_v1_r2": 0.0066,
+    "v2_spearman_rho": 0.29596130742113697,
+    "old_onnx_v1_spearman_rho": 0.2136
+  }
+}

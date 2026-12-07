@@ -1,0 +1,68 @@
+{
+  "model_name": "RehabIQ Stage 1 Exercise Recognition (Stage1_GRU_v2 Pure-2D Multi-Window)",
+  "model_version": "2.0.0",
+  "architecture": "Conv1D(48,k=5,s=2,ReLU)+BN+BiGRU(48)+GRU(32)+Dense(32,ReLU)+Dense(8,softmax)",
+  "trainable_params": 57048,
+  "runtime_format": "zero_dependency_float32_json_gru",
+  "artifacts": {
+    "weights_json": "stage1_exercise_gru_weights.json",
+    "parity_fixtures_json": "Stage1_Exercise_Parity_Fixtures.json",
+    "pytorch_checkpoint": "stage1_exercise_gru_v2.pt"
+  },
+  "input_contract": {
+    "joints": 17,
+    "channels_used": [
+      "x",
+      "y"
+    ],
+    "depth_z_required": false,
+    "temporal_resampling": "uniform_linear_interpolation_to_144_valid_frames",
+    "normalization": "mid_hip_centering_plus_median_2d_torso_length_scale_clipped_[-4,4]",
+    "engineered_features": 62,
+    "min_live_frames": 45
+  },
+  "guardrails": {
+    "confidence_threshold": 0.72,
+    "min_consecutive_windows": 2,
+    "respects_physio_unlock_lock": true
+  },
+  "classes": [
+    "Forward_Lunge",
+    "Hip_Flexion",
+    "Leg_Abduction",
+    "Lumbar_Flexion",
+    "Shoulder_Abduction",
+    "Shoulder_Circumduction",
+    "Shoulder_External_Rotation",
+    "Squat"
+  ],
+  "app_exercise_id_map": {
+    "Shoulder_Abduction": 1,
+    "Shoulder_External_Rotation": 2,
+    "Shoulder_Circumduction": 3,
+    "Hip_Flexion": 5,
+    "Leg_Abduction": 6,
+    "Squat": 7,
+    "Forward_Lunge": 9,
+    "Lumbar_Flexion": 10
+  },
+  "stage2_routing_targets": {
+    "Forward_Lunge": "rehab24_6_v1",
+    "Leg_Abduction": "rehab24_6_v1",
+    "Squat": "rehab24_6_v1",
+    "Hip_Flexion": "mobiphysio_v2",
+    "Lumbar_Flexion": "mobiphysio_v2",
+    "Shoulder_Abduction": "mobiphysio_v2",
+    "Shoulder_Circumduction": "mobiphysio_v2",
+    "Shoulder_External_Rotation": "mobiphysio_v2"
+  },
+  "verification": {
+    "test_accuracy": 0.9877149877149877,
+    "test_macro_f1": 0.9831816027640188,
+    "test_portrait_accuracy": 0.972972972972973,
+    "test_live_short_portrait_accuracy": 0.9582309582309583,
+    "independent_participants": 67,
+    "pytorch_vs_json_max_abs_diff": 2.384185791015625e-07,
+    "parity_fixture_count": 8
+  }
+}

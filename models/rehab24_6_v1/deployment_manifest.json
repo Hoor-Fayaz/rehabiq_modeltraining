@@ -1,0 +1,126 @@
+{
+  "version": "rehab24_6_biomech_v1",
+  "dataset": "REHAB24-6 (9 physical participants, 1,158 sequences)",
+  "input_pose_contract": {
+    "joints": 17,
+    "joint_order": "COCO-17 (hip-centered, +y downward)",
+    "channels_per_joint": [
+      "x",
+      "y",
+      "z",
+      "visibility"
+    ],
+    "sequence_length": 144,
+    "target_fps": 25,
+    "biomech_feature_dim": 80,
+    "tabular_summary_dim": 882,
+    "threshold": 0.5
+  },
+  "exercises": {
+    "Forward_Lunge": {
+      "recommended_mobile_model": "Forward_Lunge_biomech_logreg.tflite",
+      "recommended_js_json_model": "Forward_Lunge_biomech_logreg.json",
+      "recommended_python_model": "Forward_Lunge_biomech_logreg.joblib",
+      "deep_sequence_keras_model": "Forward_Lunge_biomech_cnn_bigru.keras",
+      "deep_sequence_scaler_json": "Forward_Lunge_biomech_seq_scaler.json",
+      "parity_checks": {
+        "json_vs_sklearn_max_diff": 1.2964013196281599e-08,
+        "tflite_vs_sklearn_max_diff": 2.147097420274191e-06
+      },
+      "zero_leakage_lopo_metrics": {
+        "logreg_json_tflite": {
+          "acc": 0.6551724137931034,
+          "bacc": 0.6496394230769231,
+          "macro_f1": 0.650075414781297,
+          "roc_auc": 0.7360443376068377,
+          "mean_person_auc": 0.8741200466200467
+        },
+        "best_python": {
+          "model": "LogReg_L2",
+          "acc": 0.6551724137931034,
+          "bacc": 0.6496394230769231,
+          "macro_f1": 0.650075414781297,
+          "roc_auc": 0.7360443376068377,
+          "mean_person_auc": 0.8741200466200467
+        },
+        "cnn_bigru_keras": {
+          "acc": 0.6293103448275862,
+          "bacc": 0.6183894230769231,
+          "macro_f1": 0.6183399505198813,
+          "roc_auc": 0.6683026175213675,
+          "mean_person_auc": 0.7713328338328339
+        }
+      }
+    },
+    "Leg_Abduction": {
+      "recommended_mobile_model": "Leg_Abduction_biomech_logreg.tflite",
+      "recommended_js_json_model": "Leg_Abduction_biomech_logreg.json",
+      "recommended_python_model": "Leg_Abduction_biomech_extratrees.joblib",
+      "deep_sequence_keras_model": "Leg_Abduction_biomech_cnn_bigru.keras",
+      "deep_sequence_scaler_json": "Leg_Abduction_biomech_seq_scaler.json",
+      "parity_checks": {
+        "json_vs_sklearn_max_diff": 1.185170128703561e-08,
+        "tflite_vs_sklearn_max_diff": 2.2360179504632427e-06
+      },
+      "zero_leakage_lopo_metrics": {
+        "logreg_json_tflite": {
+          "acc": 0.7404761904761905,
+          "bacc": 0.7291666666666667,
+          "macro_f1": 0.731449924034,
+          "roc_auc": 0.7892129629629631,
+          "mean_person_auc": 0.7936213810555915
+        },
+        "best_python": {
+          "model": "ExtraTrees",
+          "acc": 0.7595238095238095,
+          "bacc": 0.7409722222222223,
+          "macro_f1": 0.7453766229089009,
+          "roc_auc": 0.8396759259259259,
+          "mean_person_auc": 0.8533577035916218
+        },
+        "cnn_bigru_keras": {
+          "acc": 0.7119047619047619,
+          "bacc": 0.7006944444444445,
+          "macro_f1": 0.702415458937198,
+          "roc_auc": 0.7894675925925926,
+          "mean_person_auc": 0.8132689408274203
+        }
+      }
+    },
+    "Squat": {
+      "recommended_mobile_model": "Squat_biomech_logreg.tflite",
+      "recommended_js_json_model": "Squat_biomech_logreg.json",
+      "recommended_python_model": "Squat_biomech_logreg.joblib",
+      "deep_sequence_keras_model": "Squat_biomech_cnn_bigru.keras",
+      "deep_sequence_scaler_json": "Squat_biomech_seq_scaler.json",
+      "parity_checks": {
+        "json_vs_sklearn_max_diff": 1.2057306708612714e-08,
+        "tflite_vs_sklearn_max_diff": 2.5237163658320405e-06
+      },
+      "zero_leakage_lopo_metrics": {
+        "logreg_json_tflite": {
+          "acc": 0.7384615384615385,
+          "bacc": 0.7047651088818204,
+          "macro_f1": 0.7010281385281385,
+          "roc_auc": 0.7991191583068266,
+          "mean_person_auc": 0.8718071235228099
+        },
+        "best_python": {
+          "model": "LogReg_L2",
+          "acc": 0.7384615384615385,
+          "bacc": 0.7047651088818204,
+          "macro_f1": 0.7010281385281385,
+          "roc_auc": 0.7991191583068266,
+          "mean_person_auc": 0.8718071235228099
+        },
+        "cnn_bigru_keras": {
+          "acc": 0.6974358974358974,
+          "bacc": 0.6950085637386836,
+          "macro_f1": 0.6742730953257269,
+          "roc_auc": 0.7062331783704429,
+          "mean_person_auc": 0.8044546774938932
+        }
+      }
+    }
+  }
+}

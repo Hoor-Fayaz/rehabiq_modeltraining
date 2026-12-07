@@ -1,0 +1,43 @@
+{
+  "num_classes": 8,
+  "classes": [
+    "Forward_Lunge",
+    "Hip_Flexion",
+    "Leg_Abduction",
+    "Lumbar_Flexion",
+    "Shoulder_Abduction",
+    "Shoulder_Circumduction",
+    "Shoulder_External_Rotation",
+    "Squat"
+  ],
+  "label_to_id": {
+    "Forward_Lunge": 0,
+    "Hip_Flexion": 1,
+    "Leg_Abduction": 2,
+    "Lumbar_Flexion": 3,
+    "Shoulder_Abduction": 4,
+    "Shoulder_Circumduction": 5,
+    "Shoulder_External_Rotation": 6,
+    "Squat": 7
+  },
+  "id_to_label": {
+    "0": "Forward_Lunge",
+    "1": "Hip_Flexion",
+    "2": "Leg_Abduction",
+    "3": "Lumbar_Flexion",
+    "4": "Shoulder_Abduction",
+    "5": "Shoulder_Circumduction",
+    "6": "Shoulder_External_Rotation",
+    "7": "Squat"
+  },
+  "stage2_routing_targets": {
+    "Forward_Lunge": "rehab24_6_biomech_v1/Forward_Lunge",
+    "Leg_Abduction": "rehab24_6_biomech_v1/Leg_Abduction",
+    "Squat": "rehab24_6_biomech_v1/Squat",
+    "Hip_Flexion": "mobiphysio_ae_onnx/Hip_Flexion",
+    "Lumbar_Flexion": "mobiphysio_ae_onnx/Lumbar_Flexion",
+    "Shoulder_Abduction": "mobiphysio_ae_onnx/Shoulder_Abduction",
+    "Shoulder_Circumduction": "mobiphysio_ae_onnx/Shoulder_Circumduction",
+    "Shoulder_External_Rotation": "mobiphysio_ae_onnx/Shoulder_External_Rotation"
+  }
+}

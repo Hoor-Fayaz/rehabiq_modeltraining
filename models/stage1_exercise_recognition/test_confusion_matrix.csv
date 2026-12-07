@@ -1,0 +1,9 @@
+,Forward_Lunge,Hip_Flexion,Leg_Abduction,Lumbar_Flexion,Shoulder_Abduction,Shoulder_Circumduction,Shoulder_External_Rotation,Squat
+Forward_Lunge,89,0,1,0,0,0,0,0
+Hip_Flexion,0,12,0,0,0,0,0,0
+Leg_Abduction,0,0,86,0,0,0,0,0
+Lumbar_Flexion,1,0,0,24,0,0,0,0
+Shoulder_Abduction,0,0,0,0,35,4,0,0
+Shoulder_Circumduction,0,0,0,0,4,30,0,0
+Shoulder_External_Rotation,0,0,0,0,0,0,37,0
+Squat,0,0,0,0,0,0,0,84
